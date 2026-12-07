@@ -15,10 +15,16 @@ header::before{content:"";display:block;height:3px;background:linear-gradient(90
 .navlinks a.btn.page-link{padding:7px 11px;font-size:14px;font-weight:600}
 .btn.involve{box-shadow:0 2px 8px rgba(185,131,20,.25);transition:.15s}
 .btn.involve:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(185,131,20,.3)}
-/* member area: the members-only portal, visually distinct from every other nav item */
-.btn.member-area{display:inline-flex;align-items:center;gap:7px;background:var(--cyan,#00b5e2);color:var(--navy,#00253f) !important;border-color:var(--cyan,#00b5e2);box-shadow:0 2px 8px rgba(0,134,191,.22);transition:.15s}
-.btn.member-area:hover{background:#00a3cb;border-color:#00a3cb;color:#fff !important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,134,191,.3)}
-.btn.member-area svg{width:14px;height:14px;flex:0 0 auto}
+/* member area, hero form: solid navy with a cyan lock — no other hero button is solid navy */
+.btn.member-area{display:inline-flex;align-items:center;gap:7px;background:var(--navy,#00253f);color:#fff !important;border-color:var(--navy,#00253f);box-shadow:0 2px 8px rgba(0,37,63,.22);transition:.15s}
+.btn.member-area:hover{background:#003a5f;border-color:#003a5f;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,37,63,.3)}
+.btn.member-area svg{width:14px;height:14px;flex:0 0 auto;color:var(--cyan,#00b5e2)}
+/* member area, top nav: a plain lock icon next to the search, labelled on hover */
+.nav-member{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;color:var(--navy,#00253f);transition:.15s}
+.nav-member:hover,.nav-member:focus-visible{color:#0086bf;background:var(--soft,#f4f8fb)}
+.nav-member svg{width:18px;height:18px;flex:0 0 auto}
+.nav-member span{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);background:var(--navy,#00253f);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:75}
+.nav-member:hover span,.nav-member:focus-visible span{opacity:1}
 /* collapsible nav search (drops below the header, never covers menu items) */
 .nav-search{position:relative;display:flex;align-items:center;flex:0 0 36px}
 .nav-search-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid transparent;border-radius:50%;background:transparent;color:var(--navy,#00253f);cursor:pointer;padding:0;transition:.15s}
@@ -38,4 +44,6 @@ header::before{content:"";display:block;height:3px;background:linear-gradient(90
   header .nav-search input[type="search"]{position:static;width:100%;opacity:1;padding:0 13px;height:44px;border-radius:10px;font-size:14px;pointer-events:auto}
   header .nav-search-btn{display:none}
   header .nav-suggest{left:0;right:0;width:auto;top:calc(100% + 6px)}
+  header .nav-member{width:auto;height:auto;justify-content:flex-start;gap:9px;border-radius:8px;padding:0 10px}
+  header .nav-member span{position:static;transform:none;opacity:1;background:none;color:inherit;font-size:inherit;font-weight:600;padding:0}
 }

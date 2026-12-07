@@ -45,6 +45,15 @@ export function logoRows(count) {
   return Array.from({ length: rows }, (_, i) => base + (i < extra ? 1 : 0));
 }
 
+// Logos only look the same size when their areas roughly match, so height
+// scales with 1/sqrt(aspect ratio): wide wordmarks render shorter, square
+// marks taller. base is the page's own max-height for a logo; the result is
+// clamped so no logo strays far from it.
+export function logoHeight(ratio, base) {
+  const r = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
+  return Math.round(Math.min(base * 1.2, Math.max(base * 0.5, base / Math.sqrt(r))));
+}
+
 function memberTile(member, root) {
   const name = member.Name.trim();
   const href = websiteUrl(member.Website);
@@ -64,6 +73,13 @@ function memberTile(member, root) {
   img.loading = 'lazy';
   img.addEventListener('error', () => {
     if (img.parentNode) img.parentNode.replaceChild(nameFallback(name), img);
+  });
+  img.addEventListener('load', () => {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    const base = parseFloat(getComputedStyle(img).maxHeight);
+    if (!Number.isFinite(base) || base <= 0) return;
+    img.style.height = logoHeight(img.naturalWidth / img.naturalHeight, base) + 'px';
+    img.style.maxHeight = 'none';
   });
   tile.appendChild(img);
   if (membershipName && !root.hasAttribute('data-hide-tiers')) {

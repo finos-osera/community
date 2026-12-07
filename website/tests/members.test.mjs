@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { memberView, logoRows } from '../assets/members.mjs';
+import { memberView, logoRows, logoHeight } from '../assets/members.mjs';
 
 test('confirmed total is independent of the consent-filtered public list', () => {
   const view = memberView([
@@ -37,6 +37,15 @@ test('odd counts put one fewer logo on the bottom line', () => {
   assert.deepEqual(logoRows(9), [5, 4]);
   assert.deepEqual(logoRows(11), [4, 4, 3]);
   assert.deepEqual(logoRows(13), [5, 4, 4]);
+});
+
+test('logo height equalises visual area across aspect ratios, within clamps', () => {
+  assert.equal(logoHeight(1, 40), 40); // square mark keeps the base height
+  assert.equal(logoHeight(4, 40), 20); // wide wordmark renders half as tall
+  assert.equal(logoHeight(5.5, 48), 24); // very wide clamps at half the base
+  assert.equal(logoHeight(0.5, 40), 48); // tall crest clamps at 1.2x the base
+  assert.equal(logoHeight(NaN, 40), 40); // unknown ratio falls back to the base
+  assert.equal(logoHeight(0, 40), 40);
 });
 
 test('every row stays between three and five logos', () => {
