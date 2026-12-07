@@ -14,10 +14,11 @@ export function validateMetrics(data) {
     if (!Array.isArray(data.libraries) || !data.libraries.every(x =>
       typeof x?.library === 'string' && typeof x.ecosystem === 'string' &&
       Number.isSafeInteger(x.fixed_entries) && x.fixed_entries >= 0)) throw new Error('Invalid library metrics');
-    totals.releases = totals.release_sets;
-    totals.libraries_with_a_fixed_cve = new Set(data.libraries.filter(x => x.fixed_entries > 0).map(x => JSON.stringify([x.ecosystem, x.library]))).size;
+    // Newer feeds publish `releases` (signed releases promoted) natively; only derive what is absent.
+    if (!Number.isSafeInteger(totals.releases)) totals.releases = totals.release_sets;
+    if (!Number.isSafeInteger(totals.libraries_with_a_fixed_cve)) totals.libraries_with_a_fixed_cve = new Set(data.libraries.filter(x => x.fixed_entries > 0).map(x => JSON.stringify([x.ecosystem, x.library]))).size;
     // Sum explicitly fixed entries, not all vulnerability statuses.
-    totals.fixed_entries = data.libraries.reduce((sum, x) => sum + x.fixed_entries, 0);
+    if (!Number.isSafeInteger(totals.fixed_entries)) totals.fixed_entries = data.libraries.reduce((sum, x) => sum + x.fixed_entries, 0);
   }
   for (const field of ['libraries', 'releases', 'libraries_with_a_fixed_cve', 'fixed_entries']) {
     if (!Number.isSafeInteger(totals[field]) || totals[field] < 0) throw new Error('Invalid metrics');
@@ -34,6 +35,13 @@ export function recentReleases(data) {
 export function ecosystemLabel(type) {
   const labels = { maven: 'Java', npm: 'JavaScript', pypi: 'Python', nuget: '.NET', cargo: 'Rust', golang: 'Go', gem: 'Ruby', composer: 'PHP', swift: 'Swift', cocoapods: 'CocoaPods', hex: 'Elixir', pub: 'Dart', cran: 'R', conan: 'C/C++', deb: 'Debian', rpm: 'RPM', apk: 'Alpine', docker: 'Docker', oci: 'OCI' };
   return labels[type] || type;
+}
+// One hue per ecosystem, shared by labels and card accents across the site.
+// Maps registry names and display labels to the palette slug in published.css.
+const ECO_ALIASES = { maven: 'java', npm: 'javascript', js: 'javascript', node: 'javascript', pypi: 'python', py: 'python', golang: 'go', nuget: 'dotnet', '.net': 'dotnet', 'c#': 'csharp', 'c++': 'cpp', 'c/c++': 'cpp' };
+export function ecoSlug(name) {
+  const raw = String(name || '').trim().toLowerCase();
+  return ECO_ALIASES[raw] || raw.replace(/[^a-z0-9]+/g, '') || 'other';
 }
 export function parseProduct(id) {
   if (typeof id !== 'string' || !id) throw new Error('Missing product identifier');

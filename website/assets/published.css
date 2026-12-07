@@ -14,6 +14,26 @@
 .eco-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .eco-chip{display:inline-block;font-weight:700;font-size:13px;color:#00253f;background:#fff;border:1px solid #e7edf2;border-radius:999px;padding:7px 14px;text-decoration:none}
 .eco-chip:hover{border-color:#0086bf;color:#0086bf}
+/* ecosystem identity: one hue per ecosystem, shared by labels (chips) and card border accents */
+.eco{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:#eef1f4;color:#434f58}
+.eco.java,.eco-chip.java{background:#e9f6fb;color:#0c447c}
+.eco.javascript,.eco-chip.javascript{background:#fbf6dc;color:#8a6210}
+.eco.python,.eco-chip.python{background:#eaf7f3;color:#246b62}
+.eco.go,.eco-chip.go{background:#e4f7fc;color:#006e86}
+.eco.dotnet,.eco-chip.dotnet{background:#eeebfb;color:#3a2a96}
+.eco.csharp,.eco-chip.csharp{background:#f5ebf8;color:#571b66}
+.eco.c,.eco-chip.c{background:#eef1f4;color:#434f58}
+.eco.cpp,.eco-chip.cpp{background:#fbe9ef;color:#9c2e50}
+.eco-accent.java{border-top-color:#0a5a94}
+.eco-accent.javascript{border-top-color:#b98314}
+.eco-accent.python{border-top-color:#2f8a7e}
+.eco-accent.go{border-top-color:#0097b8}
+.eco-accent.dotnet{border-top-color:#4733b8}
+.eco-accent.csharp{border-top-color:#68217a}
+.eco-accent.c{border-top-color:#5b6770}
+.eco-accent.cpp{border-top-color:#c23a64}
+.vex-meta .eco{vertical-align:1px;margin-right:2px}
+.vex-release-heading .eco{vertical-align:2px}
 .hero-search{margin-top:22px;max-width:640px}
 .hero-search label{display:block;font-weight:700;color:#00253f;font-size:14px;margin-bottom:8px}
 .hero-search-row{display:flex;gap:10px;flex-wrap:wrap}

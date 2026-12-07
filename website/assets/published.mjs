@@ -1,4 +1,4 @@
-import { METRICS_URL, VEX_URL, normalizeVex, vexSearchIndex, validateMetrics, loadFeed, freshness, searchSuggestions, navigatorHref } from './feed-data.mjs';
+import { METRICS_URL, VEX_URL, normalizeVex, vexSearchIndex, validateMetrics, loadFeed, freshness, searchSuggestions, navigatorHref, ecoSlug } from './feed-data.mjs';
 
 let searchIndex = [];
 let searchBound = false;
@@ -20,7 +20,7 @@ function renderEcosystems(names) {
   }
   for (const name of names) {
     const link = document.createElement('a');
-    link.className = 'eco-chip';
+    link.className = 'eco-chip ' + ecoSlug(name);
     link.href = navigatorHref({ ecosystem: name });
     link.textContent = name;
     chips.appendChild(link);

@@ -1,4 +1,4 @@
-import { ARTIFACTS_URL, artifactSourceIndex, VEX_URL, CDX_URL, loadFeed, normalizeVex, fixedTotals, filterEntries, freshness, publicationLabel, advisoryUrl, latestReleases, groupReleases, releaseIdentity } from './feed-data.mjs';
+import { ARTIFACTS_URL, artifactSourceIndex, VEX_URL, CDX_URL, loadFeed, normalizeVex, fixedTotals, filterEntries, freshness, publicationLabel, advisoryUrl, latestReleases, groupReleases, releaseIdentity, ecoSlug } from './feed-data.mjs';
 const $ = id => document.getElementById(id);
 const releaseScope = () => form.elements.namedItem('releases');
 const form = $('filters');
@@ -28,6 +28,9 @@ function link(parent, text, href, external = false) {
 }
 function button(parent, text, action, className = 'btn ghost') {
   const b = element(parent, 'button', text, className); b.type = 'button'; b.addEventListener('click', action); return b;
+}
+function ecoBadge(parent, name) {
+  return element(parent, 'span', name, 'eco ' + ecoSlug(name));
 }
 function readUrl() {
   const params = new URLSearchParams(location.search);
@@ -237,7 +240,9 @@ function render() {
     element(summary, 'h2', item.library);
     if (view === 'libraries') {
       const releases = groupReleases(item.entries);
-      element(summary, 'p', `${item.ecosystem} · ${releases.length} maintained version${releases.length === 1 ? '' : 's'}`, 'vex-meta');
+      const meta = element(summary, 'p', undefined, 'vex-meta');
+      ecoBadge(meta, item.ecosystem);
+      meta.append(` · ${releases.length} maintained version${releases.length === 1 ? '' : 's'}`);
       const versionRow = element(summary, 'div', undefined, 'vex-version-row');
       for (const release of releases.slice(0, 4)) {
         const chip = element(versionRow, 'div', undefined, 'vex-version-chip');
@@ -256,6 +261,7 @@ function render() {
     } else {
       const heading = element(summary, 'div', undefined, 'vex-release-heading');
       element(heading, 'h3', `${item.version} (producer: ${item.supplier})`);
+      ecoBadge(heading, item.ecosystem);
       sourceLinks(heading, item);
       element(summary, 'p', item.purl, 'vex-coordinate');
       if (view === 'releases') advisories(summary, item.entries);
