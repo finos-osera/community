@@ -15,6 +15,10 @@ header::before{content:"";display:block;height:3px;background:linear-gradient(90
 .navlinks a.btn.page-link{padding:7px 11px;font-size:14px;font-weight:600}
 .btn.involve{box-shadow:0 2px 8px rgba(185,131,20,.25);transition:.15s}
 .btn.involve:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(185,131,20,.3)}
+/* member area: the members-only portal, visually distinct from every other nav item */
+.btn.member-area{display:inline-flex;align-items:center;gap:7px;background:var(--cyan,#00b5e2);color:var(--navy,#00253f) !important;border-color:var(--cyan,#00b5e2);box-shadow:0 2px 8px rgba(0,134,191,.22);transition:.15s}
+.btn.member-area:hover{background:#00a3cb;border-color:#00a3cb;color:#fff !important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,134,191,.3)}
+.btn.member-area svg{width:14px;height:14px;flex:0 0 auto}
 /* collapsible nav search (drops below the header, never covers menu items) */
 .nav-search{position:relative;display:flex;align-items:center;flex:0 0 36px}
 .nav-search-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid transparent;border-radius:50%;background:transparent;color:var(--navy,#00253f);cursor:pointer;padding:0;transition:.15s}

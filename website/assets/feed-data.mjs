@@ -36,6 +36,13 @@ export function ecosystemLabel(type) {
   const labels = { maven: 'Java', npm: 'JavaScript', pypi: 'Python', nuget: '.NET', cargo: 'Rust', golang: 'Go', gem: 'Ruby', composer: 'PHP', swift: 'Swift', cocoapods: 'CocoaPods', hex: 'Elixir', pub: 'Dart', cran: 'R', conan: 'C/C++', deb: 'Debian', rpm: 'RPM', apk: 'Alpine', docker: 'Docker', oci: 'OCI' };
   return labels[type] || type;
 }
+// One hue per ecosystem, shared by labels and card accents across the site.
+// Maps registry names and display labels to the palette slug in published.css.
+const ECO_ALIASES = { maven: 'java', npm: 'javascript', js: 'javascript', node: 'javascript', pypi: 'python', py: 'python', golang: 'go', nuget: 'dotnet', '.net': 'dotnet', 'c#': 'csharp', 'c++': 'cpp', 'c/c++': 'cpp' };
+export function ecoSlug(name) {
+  const raw = String(name || '').trim().toLowerCase();
+  return ECO_ALIASES[raw] || raw.replace(/[^a-z0-9]+/g, '') || 'other';
+}
 export function parseProduct(id) {
   if (typeof id !== 'string' || !id) throw new Error('Missing product identifier');
   const match = /^pkg:([^/]+)\/(.+)$/.exec(id);
