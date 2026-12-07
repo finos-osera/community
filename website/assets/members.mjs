@@ -1,7 +1,7 @@
-// Temporary official total confirmed by mindthegab on 2026-11-01.
+// Official total per the December 2026 member briefing (nine Premier members).
 // The public API is consent-filtered; its length is not total membership.
 // Replace this override only when an authoritative total is available.
-export const MEMBER_COUNT = 7;
+export const MEMBER_COUNT = 9;
 export const MEMBERS_URL = 'https://api-gw.platform.linuxfoundation.org/project-service/v1/public/projects/lfcK5vEVcgon9SNzAg/members?status=Active&orderBy=name';
 
 export function memberView(members) {

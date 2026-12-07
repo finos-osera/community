@@ -107,12 +107,16 @@ test('new metrics preserve release-set and fixed-entry meanings without requirin
     { library: 'crypto-js', ecosystem: 'JavaScript', fixed_entries: 1 },
     { library: 'unpatched', ecosystem: 'Java', fixed_entries: 0 }
   ] });
-  assert.equal(result.totals.releases, 8);
+  assert.equal(result.totals.releases, 99, 'a natively published releases total is preserved');
   assert.equal(result.totals.fixed_entries, 5);
   assert.equal(result.totals.libraries_with_a_fixed_cve, 2);
+  const derived = validateMetrics({ as_of: '2026-11-02T15:22:11Z', ecosystems: ['Java'], totals: { libraries: 1, release_sets: 8 }, libraries: [
+    { library: 'one', ecosystem: 'Java', fixed_entries: 4 }
+  ] });
+  assert.equal(derived.totals.releases, 8, 'releases falls back to release_sets when absent');
   assert.deepEqual(result.ecosystems, ['Java', 'JavaScript']);
   assert.throws(() => validateMetrics({ ...result, libraries: undefined }));
-  assert.throws(() => validateMetrics({ ...result, totals: { ...result.totals, release_sets: -1 } }));
+  assert.throws(() => validateMetrics({ ...result, totals: { libraries: 3, release_sets: -1 } }), 'a bad release_sets total still fails when it must stand in for releases');
 });
 test('page loads revalidate HTTP caches and replace saved snapshots', async () => {
   const writes = new Map();

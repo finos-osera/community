@@ -14,10 +14,11 @@ export function validateMetrics(data) {
     if (!Array.isArray(data.libraries) || !data.libraries.every(x =>
       typeof x?.library === 'string' && typeof x.ecosystem === 'string' &&
       Number.isSafeInteger(x.fixed_entries) && x.fixed_entries >= 0)) throw new Error('Invalid library metrics');
-    totals.releases = totals.release_sets;
-    totals.libraries_with_a_fixed_cve = new Set(data.libraries.filter(x => x.fixed_entries > 0).map(x => JSON.stringify([x.ecosystem, x.library]))).size;
+    // Newer feeds publish `releases` (signed releases promoted) natively; only derive what is absent.
+    if (!Number.isSafeInteger(totals.releases)) totals.releases = totals.release_sets;
+    if (!Number.isSafeInteger(totals.libraries_with_a_fixed_cve)) totals.libraries_with_a_fixed_cve = new Set(data.libraries.filter(x => x.fixed_entries > 0).map(x => JSON.stringify([x.ecosystem, x.library]))).size;
     // Sum explicitly fixed entries, not all vulnerability statuses.
-    totals.fixed_entries = data.libraries.reduce((sum, x) => sum + x.fixed_entries, 0);
+    if (!Number.isSafeInteger(totals.fixed_entries)) totals.fixed_entries = data.libraries.reduce((sum, x) => sum + x.fixed_entries, 0);
   }
   for (const field of ['libraries', 'releases', 'libraries_with_a_fixed_cve', 'fixed_entries']) {
     if (!Number.isSafeInteger(totals[field]) || totals[field] < 0) throw new Error('Invalid metrics');

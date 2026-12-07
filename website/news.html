@@ -115,6 +115,29 @@ h2{font-size:32px;font-weight:800;line-height:1.2}
 .shortcard .vidthumb .play span{width:36px;height:36px}
 .shortcard .sbody{padding:10px 12px 12px}
 .shortcard h3{font-size:12.5px;margin:0;color:var(--navy);line-height:1.35}
+/* featured coverage cards */
+.featgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media(max-width:860px){.featgrid{grid-template-columns:1fr}}
+.featcard{display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;padding:22px 24px;text-decoration:none;transition:.18s;box-shadow:0 1px 2px rgba(16,34,46,.04)}
+.featcard:hover{border-color:var(--blue);box-shadow:0 12px 26px rgba(16,34,46,.09);transform:translateY(-2px)}
+.featcard .outlet{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.featcard h3{font-size:16.5px;font-weight:700;color:var(--navy);line-height:1.4;margin:0}
+.featcard p{font-size:13.5px;color:var(--grey);line-height:1.55;margin:0}
+.featcard .more{margin-top:auto;padding-top:6px}
+/* show-all expanders */
+.seeall{margin-top:26px;text-align:center}
+.seeall>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:11px 24px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:14px;color:var(--navy);transition:.15s;user-select:none}
+.seeall>summary::-webkit-details-marker{display:none}
+.seeall>summary:hover{border-color:var(--blue);color:var(--blue);box-shadow:0 6px 16px rgba(16,34,46,.08)}
+.seeall>summary .chev{display:inline-block;transition:.2s;font-size:11px}
+.seeall[open]>summary .chev{transform:rotate(180deg)}
+.seeall[open] .when-closed{display:none}
+.seeall:not([open]) .when-open{display:none}
+.seeall .archive-body{text-align:left;margin-top:4px}
+.seeall .archive-body .presslist,.seeall .archive-body .vidlist{margin-top:18px}
+/* branded thumbnail for sessions without a still */
+.vidthumb.brand{background:linear-gradient(135deg,#00253F 10%,#0086BF 68%,#00B5E2)}
+.vidthumb.brand .ev{position:absolute;top:10px;left:13px;font-size:10.5px;font-weight:800;letter-spacing:.09em;color:#9fd4ec;text-transform:uppercase}
 /* principles */
 .kick{color:var(--blue);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-bottom:14px}
 .g{display:inline;background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -212,18 +235,31 @@ footer a{color:#9fd4ec}
   <div class="wrap">
     <div class="eyebrow">In the press</div>
     <h2>OSERA Coverage</h2>
-    <p class="lead">What the industry press is saying about OSERA — most recent coverage first.</p>
-    <div class="presslist">
-      <a class="pressrow" href="https://chrischinchilla.com/podcast/live-from-the-open-source-summit-ospos-in-the-age-of-agentic-ai-and-open-source-in-the-financial-sector/" target="_blank" rel="noopener">
-        <div class="outlet">Chris Chinchilla (Tech Lounge podcast) · 3 December 2026</div>
-        <h3>Live from the Open Source Summit: OSPOs in the Age of Agentic AI, and open source in the financial sector</h3>
-        <span class="more">Listen →</span>
-      </a>
-      <a class="pressrow" href="https://diginomica.com/what-osera-why-six-global-banks-pooling-cost-patching-open-source-software" target="_blank" rel="noopener">
-        <div class="outlet">diginomica · 15 October 2026</div>
-        <h3>What is OSERA, and why are six global banks pooling the cost of patching open source software?</h3>
+    <p class="lead">What the industry press is saying about OSERA — a few highlights, with the full archive below.</p>
+    <div class="featgrid">
+      <a class="featcard" href="https://www.finos.org/blog/osff-new-york-2026-wrap-up" target="_blank" rel="noopener">
+        <div class="outlet">FINOS · November 2026</div>
+        <h3>OSFF New York 2026 Wrap-Up: Delivering at the Speed of AI</h3>
+        <p>Takeaways from Open Source in Finance Week — how the industry rallied behind OSERA, from idea to remediation in 100 days.</p>
         <span class="more">Read →</span>
       </a>
+      <a class="featcard" href="https://chrischinchilla.com/podcast/live-from-the-open-source-summit-ospos-in-the-age-of-agentic-ai-and-open-source-in-the-financial-sector/" target="_blank" rel="noopener">
+        <div class="outlet">Tech Lounge podcast · 3 December 2026</div>
+        <h3>Live from the Open Source Summit: OSPOs in the Age of Agentic AI, and open source in the financial sector</h3>
+        <p>A conversation recorded at Open Source Summit, on agentic AI, OSPOs, and OSERA's model for the financial sector.</p>
+        <span class="more">Listen →</span>
+      </a>
+      <a class="featcard" href="https://diginomica.com/what-osera-why-six-global-banks-pooling-cost-patching-open-source-software" target="_blank" rel="noopener">
+        <div class="outlet">diginomica · 15 October 2026</div>
+        <h3>What is OSERA, and why are global banks pooling the cost of patching open source software?</h3>
+        <p>The clearest third-party explainer of the model: one pooled, standards-gated fix instead of N duplicated private ones.</p>
+        <span class="more">Read →</span>
+      </a>
+    </div>
+    <details class="seeall">
+      <summary><span class="when-closed">Show all coverage</span><span class="when-open">Hide the archive</span><span class="chev">▼</span></summary>
+      <div class="archive-body">
+    <div class="presslist">
       <a class="pressrow" href="https://lucaberton.com/blog/oss-europe-2026-ai-speed-exploits-open-secure-ai-alliance-osera/" target="_blank" rel="noopener">
         <div class="outlet">Luca Berton · 10 October 2026</div>
         <h3>AI-Speed Exploits: Open Secure AI Alliance and OSERA</h3>
@@ -300,6 +336,8 @@ footer a{color:#9fd4ec}
         <span class="more">Read →</span>
       </a>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -308,8 +346,49 @@ footer a{color:#9fd4ec}
   <div class="wrap">
     <div class="eyebrow">Videos &amp; shorts</div>
     <h2>OSERA on video</h2>
-    <p class="lead">Explainers and shorts on why OSERA exists and how the model works — from the <a href="https://www.youtube.com/@FINOS" target="_blank" rel="noopener">FINOS YouTube channel</a>.</p>
+    <p class="lead">Keynotes, deep dives and explainers from OSFF New York, Open Source Summit Europe and the <a href="https://www.youtube.com/@FINOS" target="_blank" rel="noopener">FINOS YouTube channel</a> — highlights first, the full library below.</p>
     <div class="vidlist">
+      <a class="vidrow" href="https://www.finos.org/osff-new-york-2026-videos#from-idea-to-remediation-in-100-days-how-the-industry-has-rallied-behind-osera" target="_blank" rel="noopener">
+        <div class="vidthumb brand"><span class="ev">OSFF New York 2026</span><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Keynote · OSFF New York · Nov 2026</div><h3>From Idea to Remediation in 100 Days: How the Industry has Rallied Behind OSERA — Gabriele Columbro (The Linux Foundation)</h3><span class="more">Watch on finos.org →</span></div>
+      </a>
+      <a class="vidrow" href="https://www.finos.org/osff-new-york-2026-videos#osera-akrites-and-the-ecosystem-response-in-the-era-of-ai-enabled-cyber-threats" target="_blank" rel="noopener">
+        <div class="vidthumb brand"><span class="ev">OSFF New York 2026</span><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Panel · OSFF New York · Nov 2026</div><h3>OSERA, Akrites and the Ecosystem Response in the Era of AI-enabled Cyber Threats — Dov Katz, Peter Thomas, Brian Fox &amp; Tosha Ellison</h3><span class="more">Watch on finos.org →</span></div>
+      </a>
+      <a class="vidrow" href="https://www.youtube.com/watch?v=l12Q-YnGd28" target="_blank" rel="noopener">
+        <div class="vidthumb"><img src="https://img.youtube.com/vi/l12Q-YnGd28/hqdefault.jpg" alt="" loading="lazy"><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Talk · Open Source Summit Europe · 2026</div><h3>Patching Is Only Half of the Problem — Francesco Beltramini (ControlPlane) &amp; Gabriele Columbro (FINOS)</h3><span class="more">Watch →</span></div>
+      </a>
+    </div>
+    <details class="seeall">
+      <summary><span class="when-closed">Show all videos &amp; shorts</span><span class="when-open">Hide the library</span><span class="chev">▼</span></summary>
+      <div class="archive-body">
+    <div class="vidlist">
+      <a class="vidrow" href="https://www.finos.org/osff-new-york-2026-videos#inside-the-osera-exchange-the-plumbing-between-demand-and-patched-releases" target="_blank" rel="noopener">
+        <div class="vidthumb brand"><span class="ev">OSFF New York 2026</span><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Deep dive · OSFF New York · Nov 2026</div><h3>Inside the OSERA Exchange: The Plumbing Between Demand and Patched Releases — Francesco Beltramini (ControlPlane)</h3><span class="more">Watch on finos.org →</span></div>
+      </a>
+      <a class="vidrow" href="https://www.finos.org/osff-new-york-2026-videos#one-backpatch-thousands-of-repos-rolling-out-osera-fixes-at-bank-scale" target="_blank" rel="noopener">
+        <div class="vidthumb brand"><span class="ev">OSFF New York 2026</span><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Deep dive · OSFF New York · Nov 2026</div><h3>One Backpatch, Thousands of Repos: Rolling Out OSERA Fixes at Bank Scale — Eric Baran (Moderne)</h3><span class="more">Watch on finos.org →</span></div>
+      </a>
+      <a class="vidrow" href="https://www.finos.org/osff-new-york-2026-videos#open-source-supply-chain-security-in-the-era-of-ai-enabled-cyberthreats" target="_blank" rel="noopener">
+        <div class="vidthumb brand"><span class="ev">OSFF New York 2026</span><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Keynote · OSFF New York · Nov 2026</div><h3>Open Source Supply Chain Security in the Era of AI Enabled Cyberthreats — Gabriele Columbro (The Linux Foundation)</h3><span class="more">Watch on finos.org →</span></div>
+      </a>
+      <a class="vidrow" href="https://www.finos.org/osff-new-york-2026-videos#sustaining-the-commons-bridging-ai-paced-security-with-upstream-open-source-communities" target="_blank" rel="noopener">
+        <div class="vidthumb brand"><span class="ev">OSFF New York 2026</span><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Keynote · OSFF New York · Nov 2026</div><h3>Sustaining the Commons: Bridging AI-Paced Security with Upstream Open-Source Communities — Brent Holden (Red Hat)</h3><span class="more">Watch on finos.org →</span></div>
+      </a>
+      <a class="vidrow" href="https://www.finos.org/osff-new-york-2026-videos#the-vulnerability-race-is-changing-is-open-source-ready" target="_blank" rel="noopener">
+        <div class="vidthumb brand"><span class="ev">OSFF New York 2026</span><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Talk · OSFF New York · Nov 2026</div><h3>The Vulnerability Race is Changing. Is Open Source Ready? — Jackie Porter (Chainguard)</h3><span class="more">Watch on finos.org →</span></div>
+      </a>
+      <a class="vidrow" href="https://www.finos.org/osff-new-york-2026-videos#the-software-supply-chain-isnt-being-hacked-its-being-manipulated" target="_blank" rel="noopener">
+        <div class="vidthumb brand"><span class="ev">OSFF New York 2026</span><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vidbody"><div class="vmeta">Talk · OSFF New York · Nov 2026</div><h3>The Software Supply Chain Isn't Being Hacked. It's Being Manipulated. — Brian Fox (Sonatype)</h3><span class="more">Watch on finos.org →</span></div>
+      </a>
       <a class="vidrow" href="https://www.finos.org/osff-london-2026-videos" target="_blank" rel="noopener">
         <div class="vidthumb"><img src="https://www.finos.org/hubfs/maxresdefault%20(9).jpg" alt="" loading="lazy"><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
         <div class="vidbody"><div class="vmeta">Keynote · OSFF London · June 2026</div><h3>Announcing OSERA, the Open Source Enterprise Resiliency Alliance — Dov Katz (Morgan Stanley) &amp; Eric Baran (Moderne)</h3><span class="more">Watch on finos.org →</span></div>
@@ -346,6 +425,8 @@ footer a{color:#9fd4ec}
       </a>
     </div>
     <p class="body" style="margin-top:26px">More on the way — subscribe to <a href="https://www.youtube.com/@FINOS" target="_blank" rel="noopener">FINOS on YouTube</a> for new OSERA videos and shorts.</p>
+      </div>
+    </details>
   </div>
 </section>
 
