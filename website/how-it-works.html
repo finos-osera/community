@@ -274,7 +274,7 @@ footer a{color:#9fd4ec}
     <div class="eyebrow">Search maintained projects and fixes</div>
     <h2>What's available today</h2>
     <p class="lead">Search libraries, versions, or CVEs. Inspect the exact artifact covered by each published statement.</p>
-    <p class="feed-note"><span id="feed-status" role="status">Loading published OpenVEX statements…</span></p>
+    <p class="feed-note"><span id="feed-status" role="status">Loading published OpenVEX statements…</span> · <a href="https://feed.finos.org/stats/" target="_blank" rel="noopener">Live stats</a></p>
     <button type="button" id="retry" class="feed-retry" hidden>Retry loading feed</button>
     <div id="vex-content" hidden>
       <div id="vex-summary" class="vex-summary"></div>
@@ -296,10 +296,13 @@ footer a{color:#9fd4ec}
       <h2>Read the evidence in context</h2>
       <p>This search covers published VEX statements, not the complete library catalog. Latest means the highest OSERA tag number within each version prefix and producer represented in this VEX feed, not the highest upstream version. A “fixed” status applies to the named vulnerability on the exact product version. Missing statements do not mean a library is unaffected.</p>
       <div class="feed-actions">
+        <a class="btn ghost" href="https://feed.finos.org/openvex.json" target="_blank" rel="noopener">OpenVEX JSON</a>
+        <a class="btn ghost" href="https://feed.finos.org/cyclonedx.json" target="_blank" rel="noopener">CycloneDX JSON</a>
+        <a class="btn ghost" href="https://feed.finos.org/stats/" target="_blank" rel="noopener">Live Remediation Dashboard</a>
         <a class="btn ghost" href="#consume">How to consume the fixes</a>
       </div>
     </aside>
-    <noscript><p>Enable JavaScript to search.</p></noscript>
+    <noscript><p>Enable JavaScript to search, or use the public JSON feeds linked above.</p></noscript>
   </div>
 </section>
 
