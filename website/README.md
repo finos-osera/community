@@ -63,7 +63,7 @@ To request a `*.finos.org` domain, email [help@finos.org](mailto:help@finos.org)
 
 ## Published feed and VEX navigator
 
-The homepage loads `https://feed.finos.org/stats/metrics.json` for the live counters, ecosystem chips, and search suggestions. The full navigator lives on `projects.html#navigator` and loads `https://feed.finos.org/openvex.json` once per visit, searching in the browser. `vex.html` redirects there and keeps the query string.
+The homepage loads published metrics for the live counters, ecosystem chips, and search suggestions. The full navigator lives on `projects.html#navigator` and loads the published statements once per visit, searching in the browser. `vex.html` redirects there and keeps the query string.
 No backend, credentials, bundled feed snapshot or extra runtime dependencies are needed.
 The feed must permit cross-origin requests from the site. Both views show their own
 publication timestamp; totals are never combined across the two snapshots.

@@ -1,6 +1,6 @@
 # OSERA
 
-**Open Source Enterprise Resiliency Alliance** — a [FINOS](https://www.finos.org/) initiative that helps regulated institutions close open source patch-coverage gaps and operationalize remediation at scale.
+**Open Source Enterprise Resiliency Alliance** — a [FINOS](https://www.finos.org/) initiative helping regulated institutions remediate open source supply chain risk at scale.
 
 This repository is the **developer landing page** for the alliance. The public site is [osera.finos.org](https://osera.finos.org).
 
@@ -8,7 +8,7 @@ This repository is the **developer landing page** for the alliance. The public s
 | Audience                   | Where to go                                                    |
 | -------------------------- | -------------------------------------------------------------- |
 | Public / formation         | [osera.finos.org](https://osera.finos.org)                     |
-| Patching standards (draft) | [standards.osera.finos.org](https://standards.osera.finos.org) |
+| Remediation standards | [standards.osera.finos.org](https://standards.osera.finos.org) |
 | Risk prioritization        | [risknav.osera.finos.org](https://risknav.osera.finos.org)     |
 | Source and collaboration   | [github.com/finos-osera](https://github.com/finos-osera)       |
 
@@ -17,7 +17,7 @@ This repository is the **developer landing page** for the alliance. The public s
 
 ## How OSERA is structured
 
-Work lives in the `[finos-osera](https://github.com/finos-osera)` GitHub organization. It groups into software projects, a standards project, backpatch source lines, and task forces.
+Work lives in the `[finos-osera](https://github.com/finos-osera)` GitHub organization. It groups into software projects, a standards project, lines and the public forks, and task forces.
 
 ```text
 OSERA (FINOS)
@@ -30,8 +30,8 @@ OSERA (FINOS)
 │   └── risk-navigator                  remediation prioritization tool
 ├── Standards
 │   └── remediation-standards           open patching / attestation standards
-├── Backpatch library
-│   └── github.com/finos-osera-forks    public source for maintained lines
+├── Public forks
+│   └── github.com/finos-osera-forks    public source for maintained lines (`patch-<name>`)
 └── Task forces
     └── operations-taskforce            operational coordination
 ```
@@ -43,7 +43,7 @@ OSERA (FINOS)
 
 | Project            | What it is                                                                                                                          | Links                                                                                                              |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Risk Navigator** | Decision-enablement tool for ranking vulnerable libraries, seeing estate exposure, and identifying upgrade or backpatch candidates. | [repo](https://github.com/finos-osera/risk-navigator) · [risknav.osera.finos.org](https://risknav.osera.finos.org) |
+| **Risk Navigator** | The tool for identifying software dependencies and preparing lines to submit. | [repo](https://github.com/finos-osera/risk-navigator) · [risknav.osera.finos.org](https://risknav.osera.finos.org) |
 
 
 
@@ -53,12 +53,12 @@ OSERA (FINOS)
 
 | Project                              | What it is                                                                                                                                                                                                      | Links                                                                                                                             |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Remediation / patching standards** | Provisional evaluation draft for producing, publishing, and consuming open backpatches (fork management, provenance, release evidence, VEX/SBOM feeds, recipient test guidance). Not a ratified FINOS standard. | [repo](https://github.com/finos-osera/remediation-standards) · **[standards.osera.finos.org](https://standards.osera.finos.org)** |
+| **Remediation standards** | The standards producers work to. OSERA-SP-0.1.0 was ratified on 10 September 2026 and is the pack the fitness checks run against. | [repo](https://github.com/finos-osera/remediation-standards) · **[standards.osera.finos.org](https://standards.osera.finos.org)** |
 
 
 ### Hardened Open Source Projects library
 
-Public repositories in `[finos-osera-forks](https://github.com/orgs/finos-osera-forks)` hold the maintained source for lines the sector still runs, often past upstream end of life. Naming, branches, release metadata and attestations follow standards defined by our Members at [standards.osera.finos.org](standards.osera.finos.org).
+Public repositories in `[finos-osera-forks](https://github.com/orgs/finos-osera-forks)` hold the maintained source for lines the sector still runs, often past upstream end of life. Naming, branches, release metadata and attestations follow standards defined by our Members at [standards.osera.finos.org](https://standards.osera.finos.org).
 
 Source is public by default. Built, participant-ready artifacts are delivered through formation participation. Browse the org, start from the lines on [osera.finos.org/projects](https://osera.finos.org/projects), or the lines already piloted on [osera.finos.org](https://osera.finos.org).
 
